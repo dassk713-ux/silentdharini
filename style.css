@@ -1,0 +1,40 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #000000, #3b0000);
+    color: white;
+    text-align: center;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+input, textarea {
+    width: 300px;
+    padding: 12px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+button {
+    padding: 12px 25px;
+    background: crimson;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: red;
+}
+
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 30px;
+    width: 400px;
+    margin: auto;
+    border-radius: 20px;
+}
