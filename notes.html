@@ -3,17 +3,56 @@
 <head>
     <title>Notes</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- Firebase CDN -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </head>
+
 <body>
     <div class="container">
         <div class="card">
             <h1>🔒 Secret Notes</h1>
             <h2>Kamesh ❤️ Dharinika</h2>
 
-            <textarea rows="8" placeholder="Write secret notes here..."></textarea>
+            <textarea id="noteText" rows="6" placeholder="Write secret notes..."></textarea>
             <br>
-            <button>Save ❤️</button>
+            <button onclick="saveNote()">Save ❤️</button>
+
+            <p id="status"></p>
         </div>
     </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "YOUR_KEY",
+            authDomain: "YOUR_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_BUCKET",
+            messagingSenderId: "YOUR_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function saveNote() {
+            let text = document.getElementById("noteText").value;
+
+            if(text.trim() === ""){
+                alert("Write something first ❤️");
+                return;
+            }
+
+            db.collection("notes").add({
+                message: text,
+                from: "Kamesh",
+                time: new Date().toString()
+            });
+
+            document.getElementById("status").innerText = "Saved ❤️";
+            document.getElementById("noteText").value = "";
+        }
+    </script>
 </body>
 </html>

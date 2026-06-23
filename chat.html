@@ -3,17 +3,61 @@
 <head>
     <title>Chat</title>
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 </head>
+
 <body>
     <div class="container">
         <div class="card">
             <h1>💬 Private Chat</h1>
             <h2>Kamesh ❤️ Dharinika</h2>
 
-            <textarea rows="8" placeholder="Type your message..."></textarea>
+            <div id="messages"></div>
+
+            <input type="text" id="msg" placeholder="Type message...">
             <br>
-            <button>Send ❤️</button>
+            <button onclick="sendMessage()">Send ❤️</button>
         </div>
     </div>
+
+    <script>
+        const firebaseConfig = {
+            apiKey: "YOUR_KEY",
+            authDomain: "YOUR_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_BUCKET",
+            messagingSenderId: "YOUR_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        function sendMessage() {
+            let text = document.getElementById("msg").value;
+
+            if(text.trim() === ""){
+                return;
+            }
+
+            db.collection("chat").add({
+                message: text,
+                from: "Kamesh",
+                time: Date.now()
+            });
+
+            document.getElementById("msg").value = "";
+        }
+
+        db.collection("chat").orderBy("time").onSnapshot(snapshot => {
+            let html = "";
+            snapshot.forEach(doc => {
+                html += "<p>❤️ " + doc.data().from + ": " + doc.data().message + "</p>";
+            });
+            document.getElementById("messages").innerHTML = html;
+        });
+    </script>
 </body>
 </html>
